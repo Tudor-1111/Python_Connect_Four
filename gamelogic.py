@@ -1,5 +1,3 @@
-
-
 PLAYER1=1
 PLAYER2=2
 DRAW=-1
@@ -59,7 +57,6 @@ def checkWinnerDraw(board,row,col,win_condition):
         return val
     
 
-    #verificare remiza
     count=0
     for i in range (0,width):
         if (board[0][i] is None):
@@ -87,22 +84,22 @@ class Board:
 
 
     def move(self, col, player):
-        if self.resul is not None:
-            raise SystemError("Cannot make moves after the end of the game") 
+        if self.result is not None:
+            raise ValueError("Cannot make moves after the end of the game") 
 
         if not 0<=col<self.width:
             raise IndexError("The selected column is outside the board")
 
-        x=None
+        row=None
         for i in range (self.height-1,-1,-1):
             if self.board[i][col] is None:
-                x=i
+                row=i
                 break
-        if x is None:
+        if row is None:
             raise IndexError("The selected column has no free position") 
         self.board[x][col]=player
         self.result=checkWinnerDraw(self.board,x,col,self.win_condition)
-        return x
+        return row
     
 
     
