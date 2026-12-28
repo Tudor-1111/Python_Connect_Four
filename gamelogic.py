@@ -70,8 +70,11 @@ class Board:
     def __init__(self,width,height,win_condition):
         if width<4 or height<4:
             raise ValueError("Both width and height must be greater or equal to 4")
+        elif width>12 or height>12:
+            raise ValueError("Both width and height must be lower than 12")
+        
         if win_condition>width and win_condition>height:
-            raise ValueError("Impossible to achieve win_condition")
+            raise ValueError("Impossible to achieve win condition")
         elif win_condition<2:
             raise ValueError("Invalid win condition, too small")
        
@@ -97,8 +100,8 @@ class Board:
                 break
         if row is None:
             raise IndexError("The selected column has no free position") 
-        self.board[x][col]=player
-        self.result=checkWinnerDraw(self.board,x,col,self.win_condition)
+        self.board[row][col]=player
+        self.result=checkWinnerDraw(self.board,row,col,self.win_condition)
         return row
     
 
